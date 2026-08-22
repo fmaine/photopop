@@ -3,16 +3,16 @@ __copyright__ = "Copyright 2020, freedom Partners"
 __email__ = "fm@freedom-partners.com"
 
 import os
-import markupsafe
 import flask
-import json
 
 import photopop.portfolio
 
-app = flask.Flask('__name__',
+_root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+app = flask.Flask(__name__,
             static_url_path='',
-            static_folder='static',
-            template_folder='photopop/templates')
+            static_folder=os.path.join(_root_dir, 'static'),
+            template_folder=os.path.join(_root_dir, 'photopop', 'templates'))
 
 _portfolio = photopop.portfolio.Portfolio()
 
@@ -32,13 +32,14 @@ def galerie(name):
 
 @app.route("/Album/<name>")
 def album(name):
-    print("Album : "+name)
     pf = _portfolio.get_collections()
     serie = None
     for s in pf:
-        print(s['id'])
         if s['id'] == name:
             serie = s
+            break
+    if serie is None:
+        flask.abort(404)
     return flask.render_template('album.html', serie=serie)
 
 @app.route("/Page/<name>")
@@ -50,28 +51,19 @@ def page(name):
 
 
 
-# /images
-# Workaround for gunicorn standalons
-# Should be served directly in production by nginx
-def images(path):
-    return flask.send_file('/images/'+path)
-
 # API Photos
 @app.route("/photos/<name>", methods=['get'])
 def photos(name):
-    return json.dumps(_portfolio.get_photos(name))
+    return flask.jsonify(_portfolio.get_photos(name))
 
 # API series
 @app.route("/series/", methods=['get'])
 def series():
-    return json.dumps(_portfolio.get_collections())
+    return flask.jsonify(_portfolio.get_collections())
 
 
-@app.route("/admin")
-def admin():
-    return "This is a test"
-
-@app.route("/test")
-def test():
-    images = _portfolio.get_photos('Scandale')
-    return flask.render_template('test.html',images=images)
+@app.route("/listminisites")
+@app.route("/allsessions")
+def list_pages():
+    pages = _portfolio.get_pages()
+    return flask.render_template('page-list.html',pages=pages)

@@ -18,16 +18,34 @@ class Portfolio():
 
     def __init__(self):
         self._images_dir = os.environ.get('PHOTOPOP_IMAGES_DIR','static/images')
+        self._pages_dir = os.environ.get('PHOTOPOP_PAGES_DIR','sessions')
+
+    def _is_safe_collection_id(self,id):
+        base = os.path.realpath(self._images_dir)
+        candidate = os.path.realpath(os.path.join(self._images_dir, id))
+        return os.path.commonpath([base, candidate]) == base
 
     def get_photos(self,id):
         result = []
+        if not self._is_safe_collection_id(id):
+            return result
         dir = self._images_dir+'/'+id
-        print('dir : ',dir)
+        if not os.path.isdir(dir):
+            return result
         for filename in os.listdir(dir):
             longfilename = dir+'/'+filename
             if self.is_jpeg(longfilename):
                 result.append(longfilename[7:])
         return result
+
+    def get_pages(self):
+        pages = []
+        root = self._pages_dir
+        for dir in os.listdir(root):
+            path = root+'/'+dir
+            if os.path.isdir(path):
+                pages.append(dir)
+        return sorted(pages)
 
     def get_collections(self):
         series = []
