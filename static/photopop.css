@@ -1,0 +1,449 @@
+/* ==========================================================================
+   Photopop — François Michel
+   Charte graphique conservée : fond #222, texte blanc centré, machine à écrire.
+   Sans Bootstrap. Layout responsive (flexbox / grid / media queries).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Typewriter";
+  src: url("/font/TravelingTypewriter.ttf") format("truetype");
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #222222;
+  font-family: "Typewriter", "Courier New", Courier, monospace;
+  text-align: center;
+  color: #ffffff;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+p {
+  font-size: 1.1rem;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.4rem; }
+
+@media (max-width: 575px) {
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.35rem; }
+  h3 { font-size: 1.2rem; }
+  p  { font-size: 1rem; }
+}
+
+/* Conteneur générique (remplace .container / .container-fluid de Bootstrap) */
+.container,
+.container-fluid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.container {
+  max-width: 1140px;
+}
+
+/* ==========================================================================
+   Barre de navigation (toggle CSS-only, sans JS Bootstrap)
+   ========================================================================== */
+
+.pp-navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background-color: transparent;
+}
+
+.pp-navbar__brand {
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.pp-navbar__toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* checkbox caché qui pilote l'ouverture du menu en mobile */
+.pp-navbar__check {
+  display: none;
+}
+
+.pp-navbar__menu {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pp-navbar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pp-navbar__link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.15s ease-in-out;
+}
+
+.pp-navbar__link:hover,
+.pp-navbar__link:focus {
+  color: #ffffff;
+}
+
+.pp-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 991px) {
+  .pp-navbar__toggle {
+    display: inline-block;
+    order: 1;
+  }
+
+  .pp-navbar__menu {
+    order: 2;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    display: none;
+    margin-top: 0.75rem;
+  }
+
+  .pp-navbar__check:checked ~ .pp-navbar__menu {
+    display: flex;
+  }
+
+  .pp-navbar__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pp-navbar__link {
+    text-align: center;
+    padding: 0.6rem 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   Carousel / image de couverture
+   ========================================================================== */
+
+#pp-cover-image {
+  background-image: url("");
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.pp-carousel-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pp-carousel-prev,
+.pp-carousel-next,
+.pp-carousel-link {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.pp-carousel-prev { justify-content: flex-start; }
+.pp-carousel-next { justify-content: flex-end; }
+.pp-carousel-link { flex: 1 1 auto; justify-content: center; }
+
+.pp-carousel-glyph {
+  color: #ffffff;
+  font-size: 2rem;
+  text-shadow: 2px 2px black;
+  opacity: 0.5;
+  margin: 1.5rem;
+  transition: opacity 0.15s ease-in-out;
+}
+
+.pp-carousel-glyph:hover {
+  opacity: 1;
+}
+
+.pp-carousel-labels {
+  position: absolute;
+  color: #ffffff;
+  text-shadow: 2px 2px black;
+  bottom: 100px;
+  text-align: center;
+  width: 100%;
+  font-size: 2rem;
+  height: auto;
+  z-index: 3;
+}
+
+.pp-carousel-label {
+  background-color: black;
+  color: #ffffff;
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+}
+
+/* ==========================================================================
+   Liste de séries (galerie)
+   ========================================================================== */
+
+.pp-albumlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.pp-serie-thumb-div {
+  position: relative;
+  text-align: center;
+}
+
+.pp-serie-thumb-div a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.pp-serie-thumb {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.pp-serie-thumb-label {
+  background-color: #222222;
+  color: #ffffff;
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  transform: translateX(-50%) translateY(-50%);
+}
+
+/* ==========================================================================
+   Liste de photos (album)
+   ========================================================================== */
+
+.pp-photolist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px;
+  text-align: center;
+  margin: 0;
+}
+
+.pp-thumb {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+  background-color: black;
+  border: 0;
+}
+
+.pp-title {
+  margin: 20px;
+  text-align: center;
+}
+
+.pp-album-label {
+  margin: 2.5rem 0;
+}
+
+.pp-album-label-div {
+  margin: auto;
+  width: 80%;
+}
+
+/* ==========================================================================
+   Overlay plein écran
+   ========================================================================== */
+
+.pp-overlay {
+  display: none;
+  background-color: black;
+  color: #ffffff;
+  height: 100%;
+  width: 100%;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+}
+
+.pp-overlay.is-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pp-overlay-content {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  padding: 1rem;
+}
+
+.pp-overlay-image-class {
+  max-width: 90%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+/* Boutons de l'overlay (fermer / précédente / suivante) */
+.pp-overlay-close,
+.pp-overlay-nav {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.4);
+  border: 0;
+  color: #ffffff;
+  cursor: pointer;
+  z-index: 11;
+  line-height: 1;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.pp-overlay-close:hover,
+.pp-overlay-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.pp-overlay-close {
+  top: 0;
+  right: 0;
+  padding: 1rem 1.25rem;
+  font-size: 1.75rem;
+}
+
+.pp-overlay-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1.5rem 1rem;
+  font-size: 2rem;
+}
+
+.pp-overlay-prev { left: 0; }
+.pp-overlay-next { right: 0; }
+
+@media (max-width: 575px) {
+  .pp-overlay-nav {
+    padding: 1rem 0.6rem;
+    font-size: 1.5rem;
+  }
+}
+
+#pp-overlay-url {
+  color: #ffffff;
+  word-break: break-all;
+}
+
+/* ==========================================================================
+   Pages éditoriales (à propos, bio, tarifs)
+   ========================================================================== */
+
+.pp-apropos {
+  margin: 5%;
+  text-align: center;
+}
+
+.pp-divider {
+  width: 50%;
+  margin: 1.5rem auto;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.content-section-bio,
+.content-section-merci,
+.pp-section-tarifs,
+.pp-section-contact,
+.pp-section-expo {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.lead {
+  font-size: 1.25rem;
+}
+
+/* ==========================================================================
+   Pied de page
+   ========================================================================== */
+
+.fm-footer {
+  padding: 1.5rem 1rem;
+}
+
+.pp-footer-text {
+  margin: 0.5rem 0;
+}

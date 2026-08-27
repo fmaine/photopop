@@ -7,18 +7,24 @@ import flask
 
 import photopop.portfolio
 
-_root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_pkg_dir = os.path.dirname(os.path.abspath(__file__))
+_root_dir = os.path.dirname(_pkg_dir)
+_images_dir = os.environ.get('PHOTOPOP_IMAGES_DIR', os.path.join(_root_dir, 'images'))
 
 app = flask.Flask(__name__,
             static_url_path='',
-            static_folder=os.path.join(_root_dir, 'static'),
-            template_folder=os.path.join(_root_dir, 'photopop', 'templates'))
+            static_folder=os.path.join(_pkg_dir, 'static'),
+            template_folder=os.path.join(_pkg_dir, 'templates'))
 
-_portfolio = photopop.portfolio.Portfolio()
+_portfolio = photopop.portfolio.Portfolio(images_dir=_images_dir)
 
 @app.route("/")
 def index():
     return flask.render_template('carousel.html')
+
+@app.route("/images/<path:filename>")
+def images(filename):
+    return flask.send_from_directory(_images_dir, filename)
 
 @app.route("/Galerie/<name>")
 def galerie(name):
