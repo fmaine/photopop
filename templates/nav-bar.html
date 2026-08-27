@@ -1,27 +1,29 @@
+<nav class="pp-navbar">
+  <a class="pp-navbar__brand" href="/">François Michel</a>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
-  <a class="navbar-brand" href="/">François Michel</a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarNav">
-    <ul class="navbar-nav">
-      <li class="nav-item">
-        <a class="nav-link" href="/Galerie/Divagations">Divagations <span class="sr-only">(current)</span></a>
+  <input type="checkbox" id="pp-navbar-toggle" class="pp-navbar__check">
+  <label for="pp-navbar-toggle" class="pp-navbar__toggle" aria-label="Ouvrir le menu">
+    <i class="fas fa-bars" aria-hidden="true"></i>
+  </label>
+
+  <div class="pp-navbar__menu">
+    <ul class="pp-navbar__list">
+      <li>
+        <a class="pp-navbar__link" href="/Galerie/Divagations">Divagations <span class="pp-visually-hidden">(page courante)</span></a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="/Galerie/UnSoir">Un Soir</a>
+      <li>
+        <a class="pp-navbar__link" href="/Galerie/UnSoir">Un Soir</a>
       </li>
     </ul>
-    <ul class="navbar-nav navbar-right">
-      <li class="nav-item">
-        <a class="nav-link" href="/Page/tarifs">Tarifs</a>
+    <ul class="pp-navbar__list">
+      <li>
+        <a class="pp-navbar__link" href="/Page/tarifs">Tarifs</a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="/Page/bio">Bio</a>
+      <li>
+        <a class="pp-navbar__link" href="/Page/bio">Bio</a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="/Page/apropos">A Propos</a>
+      <li>
+        <a class="pp-navbar__link" href="/Page/apropos">A Propos</a>
       </li>
     </ul>
   </div>

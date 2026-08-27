@@ -1,49 +1,76 @@
 {% extends "base.html" %}
 {% block script %}
-     <script>
-		function displayImage(url){
-			//console.log("displayImage("+url+")");
-			openFullImage(url);
+	<script>
+		var ppPhotos = [
+			{% for photo in serie.photos %}"/{{photo.url}}"{% if not loop.last %},{% endif %}{% endfor %}
+		];
+		var ppCurrent = 0;
+
+		function displayImage(index) {
+			ppCurrent = index;
+			showCurrent();
+			$("#pp-overlay-container").addClass("is-open");
 		}
 
-		function openFullImage(url) {
-			$("#pp-overlay-image").attr({"src" : url});
-    		$("#pp-overlay-url").text("Référence : "+url.substring(7));
-    		$("#pp-overlay-container").css('width','100%');
+		function showCurrent() {
+			var url = ppPhotos[ppCurrent];
+			$("#pp-overlay-image").attr("src", url);
+			$("#pp-overlay-url").text("Référence : " + url.substring(1));
+		}
+
+		function nextImage() {
+			ppCurrent = (ppCurrent + 1) % ppPhotos.length;
+			showCurrent();
+		}
+
+		function prevImage() {
+			ppCurrent = (ppCurrent - 1 + ppPhotos.length) % ppPhotos.length;
+			showCurrent();
 		}
 
 		function closeFullImage() {
-    		$("#pp-overlay-container").css('width','0%');
-    		$("#pp-overlay-url").text("");
+			$("#pp-overlay-container").removeClass("is-open");
+			$("#pp-overlay-url").text("");
 		}
 
+		$(document).on("keydown", function (e) {
+			if (!$("#pp-overlay-container").hasClass("is-open")) return;
+			if (e.key === "ArrowRight") nextImage();
+			else if (e.key === "ArrowLeft") prevImage();
+			else if (e.key === "Escape") closeFullImage();
+		});
 	</script>
-  {% endblock %}
+{% endblock %}
 
-
-
-  {% block content %}
+{% block content %}
 
 	<div class="container">
 
-    <div class="pp-album-label-div">
-      <h3  class="pp-album-label">{{ serie.title }}</h3>
-    </div>
-    <div class="pp-photolist">
-      {% for photo in serie.photos %}
-        <img class="pp-thumb img-thumbnail col-xs-12 col-sm-6 col-md-4 col-lg-3" src="/{{photo.url}}" onclick="displayImage('/{{photo.url}}')">
-      {% endfor %}
-    </div>
+		<div class="pp-album-label-div">
+			<h3 class="pp-album-label">{{ serie.title }}</h3>
+		</div>
+		<div class="pp-photolist">
+			{% for photo in serie.photos %}
+				<img class="pp-thumb" src="/{{photo.url}}" onclick="displayImage({{ loop.index0 }})">
+			{% endfor %}
+		</div>
 
-  </div>
-	<!-- The overlay -->
-
-	<div id="pp-overlay-container" class="pp-overlay" >
-	  	<!-- Overlay content -->
-  		<div class="pp-overlay-content">
-  			<img id="pp-overlay-image" class="pp-overlay-image-class" onclick="closeFullImage()">
-  			<br>
-  			<p id="pp-overlay-url"></p>
- 		</div>
 	</div>
-  {% endblock %}
+
+	<!-- The overlay -->
+	<div id="pp-overlay-container" class="pp-overlay">
+		<button type="button" class="pp-overlay-close" onclick="closeFullImage()" aria-label="Fermer">
+			<i class="fas fa-times" aria-hidden="true"></i>
+		</button>
+		<button type="button" class="pp-overlay-nav pp-overlay-prev" onclick="prevImage()" aria-label="Photo précédente">
+			<i class="fas fa-chevron-left" aria-hidden="true"></i>
+		</button>
+		<button type="button" class="pp-overlay-nav pp-overlay-next" onclick="nextImage()" aria-label="Photo suivante">
+			<i class="fas fa-chevron-right" aria-hidden="true"></i>
+		</button>
+		<div class="pp-overlay-content">
+			<img id="pp-overlay-image" class="pp-overlay-image-class" onclick="nextImage()">
+			<p id="pp-overlay-url"></p>
+		</div>
+	</div>
+{% endblock %}
