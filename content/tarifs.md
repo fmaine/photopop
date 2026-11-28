@@ -2,19 +2,21 @@
 ---
 ## Portraits pour Particuliers
 
-- Portfolio de comédian ou d'artiste
+- Portfolio de comédien, artiste, manequin
 - Portaits individuels ou photos de famille
 
 Au choix :
+
 - Séance en extérieur, à Montmartre
 - Séance en intérieur, chez vous
 - Séance en Studio
 - Séance Divagations Pigalliennes
 - Séance Plastiques
 
-Séance de 1 heures - 7 photos - 240 euros TTC
-Séance de 2 heures - 20 photos - 480 euros TTC
-Séance de 3 heures - 30 photos - 720 euros TTC
+
+- Séance de 1 heure - 7 photos - 240 euros TTC
+- Séance de 2 heures - 20 photos - 480 euros TTC
+- Séance de 3 heures - 30 photos - 720 euros TTC
 
 ---
 
