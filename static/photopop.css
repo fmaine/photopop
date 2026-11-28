@@ -424,6 +424,7 @@ h3 { font-size: 1.4rem; }
 .content-section-bio,
 .content-section-merci,
 .pp-section-tarifs,
+.pp-section-md,
 .pp-section-contact,
 .pp-section-expo {
   width: 100%;
@@ -446,4 +447,17 @@ h3 { font-size: 1.4rem; }
 
 .pp-footer-text {
   margin: 0.5rem 0;
+}
+
+/* Pages Markdown : un "---" rend le même séparateur que .pp-divider */
+.pp-section-md hr {
+  width: 50%;
+  margin: 3rem auto;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.pp-section-md {
+  padding-bottom: 4rem;
+  text-align: left;
 }

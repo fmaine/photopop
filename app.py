@@ -4,6 +4,8 @@ __email__ = "fm@freedom-partners.com"
 
 import os
 import flask
+import markdown
+import markupsafe
 
 import photopop.portfolio
 
@@ -50,10 +52,11 @@ def album(name):
 
 @app.route("/Page/<name>")
 def page(name):
-    if name in ['tarifs','apropos','bio']:
-        return flask.render_template(name+'.html')
-    else:
-        return flask.redirect('/',302)
+    if name not in ['tarifs', 'apropos', 'bio']:
+        return flask.redirect('/', 302)
+    with open(os.path.join(_pkg_dir, 'content', name + '.md'), encoding='utf-8') as f:
+        content = markupsafe.Markup(markdown.markdown(f.read()))
+    return flask.render_template('page-md.html', content=content)
 
 
 
