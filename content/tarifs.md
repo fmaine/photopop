@@ -1,29 +1,20 @@
 # Tarifs Prestations
 ---
-## Portraits en Extérieur
-Particulier, portfolio comédien ou artiste
+## Portraits pour Particuliers
 
-Séance de 2 heures - Individuel ou couple
+- Portfolio de comédian ou d'artiste
+- Portaits individuels ou photos de famille
 
-20 photos - 480 euros TTC
+Au choix :
+- Séance en extérieur, à Montmartre
+- Séance en intérieur, chez vous
+- Séance en Studio
+- Séance Divagations Pigalliennes
+- Séance Plastiques
 
----
-
-## Portraits en Intérieur
-Photos réalisées chez vous, dans votre lieu d’habitation
-
-Séance de 2 heures - Individuel, couple, famille, bébé, maternité
-
-20 photos - 480 euros TTC
-
----
-
-## Portraits en Studio
-Portfolio de mannequin, comédien, danseur ou particulier
-
-2 heures : 20 photos - 480 euros TTC
-
-4 heures : 40 photos - 960 euros TTC
+Séance de 1 heures - 7 photos - 240 euros TTC
+Séance de 2 heures - 20 photos - 480 euros TTC
+Séance de 3 heures - 30 photos - 720 euros TTC
 
 ---
 
@@ -31,10 +22,10 @@ Portfolio de mannequin, comédien, danseur ou particulier
 Site corporate, communication d'entreprise
 
 Séance de 1 heure 
-5 photos - 360 euros TTC
+7 photos - 360 euros TTC
 
 Séance de 2 heure 
-15 photos - 720 euros TTC
+20 photos - 720 euros TTC
 
 ---
 
@@ -46,12 +37,3 @@ Paiement 50% à la commande, 50% à la livraison des photos
 Photos livrées sous forme de fichiers jpeg en résolution maximale + réduite pour Internet
 
 Le photographe peut utiliser les images afin de promouvoir son travail
-
----
-
-## Options
-Le coût des options s’ajoute au coût de la séance
-Devis sur demande.
-
-- Tirage Papier
-- Option Maquillage / Coiffure Professionnel
