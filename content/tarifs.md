@@ -23,11 +23,9 @@ Au choix :
 ## Portraits Corporate et Célebrités
 Site corporate, communication d'entreprise
 
-Séance de 1 heure 
-7 photos - 360 euros TTC
-
-Séance de 2 heure 
-20 photos - 720 euros TTC
+- Séance de 1 heure - 7 photos - 300 euros HT
+- Séance de 2 heures - 20 photos - 600 euros HT
+- Séance de 3 heures - 30 photos - 900 euros HT
 
 ---
 
