@@ -182,15 +182,30 @@ h3 { font-size: 1.4rem; }
    Carousel / image de couverture
    ========================================================================== */
 
+/* Accueil : carrousel en fond, menu et pied de page en surimpression */
 body:has(#pp-cover-image) {
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
 }
 
+body:has(#pp-cover-image) .pp-navbar,
+body:has(#pp-cover-image) .fm-footer {
+  position: relative;
+  z-index: 1;
+  text-shadow: 1px 1px 3px black;
+}
+
+body:has(#pp-cover-image) .fm-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.5rem 1rem;
+  pointer-events: none;
+}
+
 #pp-cover-image {
-  flex: 1 1 auto;
-  min-height: 0;
+  position: fixed;
+  inset: 0;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
