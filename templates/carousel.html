@@ -1,109 +1,59 @@
 {% extends "base.html" %}
 
-{% block script %}
-<style>
-body, html {
-    height: 100%;
-    margin: 0;
-}
-
-#pp-cover-image {
-    /* The image used */
-    background-image: url("");
-
-    /* Full height */
-    height: 100%;
-
-    /* Center and scale the image nicely */
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-
-
-</style>
-
-<script>
-
-var coverImages = new Array();
-var currentIndex = 0;
-var intervalId;
-
-$(document).ready(function(){
-	loadCoverImages();
-	});
-
-function loadCoverImages(){
-	var serie=qs('s');
-	if (serie==null)
-		serie='cover-images';
-	$.getJSON('/photos/'+serie, function(json) {
-  		// here you have the value
-  		for (i=0;i<json.length;i++){
-  			coverImages.push(json[i]);
-  		}
-		displayCover(0);
-		startSlideShow();
-	});
-}
-
-function displayCover(i){
-	//console.log('displayCover '+i+' '+coverImages[i]);
-	$("#pp-cover-image").css('background-image', 'url(' + coverImages[i] + ')');
-}
-
-function prevChart() {
-	if (--currentIndex < 0)
-		currentIndex= coverImages.length-1;
-	displayCover(currentIndex);
-	stopSlideShow();
-	startSlideShow();
-}
-
-function nextChart() {
-	if (++currentIndex >= coverImages.length)
-		currentIndex=0;
-	displayCover(currentIndex);
-	stopSlideShow();
-	startSlideShow();
-}
-
-function startSlideShow() {
-	intervalId = setInterval(nextChart, 4000);
-}
-
-function stopSlideShow() {
-	clearInterval(intervalId);
-}
-
-function linkToAlbumList() {
-	//document.location.href = "?p=album-list";
-	document.location.href = "/Galerie/Divagations";
-}
-
-// Retrouver la valeur associée à une clé de la query string de la page.
-function qs(key) {
-    key = key.replace(/[*+?^$.\[\]{}()|\\\/]/g, "\\$&"); // escape RegEx meta chars
-    var match = location.search.match(new RegExp("[?&]"+key+"=([^&]+)(&|$)"));
-    return match && decodeURIComponent(match[1].replace(/\+/g, " "));
-}
-
-</script>
-
-{% endblock %}
-
 {% block content %}
 <div id="pp-cover-image">
 	<div class="pp-carousel-frame">
-		<div class="pp-carousel-prev" onclick="prevChart()" title="Precedent">
+		<div class="pp-carousel-prev" onclick="prev()" title="Précédente">
 			<span class="pp-carousel-glyph"><i class="fas fa-chevron-left" aria-hidden="true"></i></span>
 		</div>
-		<div class="pp-carousel-link" onclick="linkToAlbumList()" title="Visiter"></div>
-		<div class="pp-carousel-next" onclick="nextChart()" title="Suivant">
+		<div class="pp-carousel-link" onclick="openPlanche()" title="Planche contact"></div>
+		<div class="pp-carousel-next" onclick="next()" title="Suivante">
 			<span class="pp-carousel-glyph"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
 		</div>
 	</div>
-	<div class="pp-carousel-label"></div>
 </div>
 
+<div id="pp-planche" class="pp-planche">
+	<button class="pp-planche-close" onclick="closePlanche()" title="Fermer" aria-label="Fermer">&times;</button>
+	<div class="pp-photolist">
+		{% for p in photos %}
+		<img class="pp-thumb" src="{{ p }}" loading="lazy" alt="" onclick="showFromPlanche({{ loop.index0 }})">
+		{% endfor %}
+	</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+var photos = {{ photos | tojson }};
+var current = 0;
+var timer;
+
+function show(i) {
+	current = (i + photos.length) % photos.length;
+	document.getElementById('pp-cover-image').style.backgroundImage = 'url("' + encodeURI(photos[current]) + '")';
+	clearInterval(timer);
+	timer = setInterval(next, 4000);
+}
+
+function next() { show(current + 1); }
+function prev() { show(current - 1); }
+
+function openPlanche() {
+	clearInterval(timer);
+	document.getElementById('pp-planche').classList.add('is-open');
+}
+
+function closePlanche() {
+	document.getElementById('pp-planche').classList.remove('is-open');
+	show(current);
+}
+
+function showFromPlanche(i) {
+	document.getElementById('pp-planche').classList.remove('is-open');
+	show(i);
+}
+
+if (photos.length) show(0);
+</script>
 {% endblock %}
