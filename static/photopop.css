@@ -161,6 +161,8 @@ h3 { font-size: 1.4rem; }
     align-items: stretch;
     display: none;
     margin-top: 0.75rem;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 4px;
   }
 
   .pp-navbar__check:checked ~ .pp-navbar__menu {
@@ -182,25 +184,15 @@ h3 { font-size: 1.4rem; }
    Carousel / image de couverture
    ========================================================================== */
 
-/* Accueil : carrousel en fond, menu et pied de page en surimpression */
+/* Accueil : carrousel en fond, menu en surimpression */
 body:has(#pp-cover-image) {
   overflow: hidden;
 }
 
-body:has(#pp-cover-image) .pp-navbar,
-body:has(#pp-cover-image) .fm-footer {
+body:has(#pp-cover-image) .pp-navbar {
   position: relative;
   z-index: 1;
   text-shadow: 1px 1px 3px black;
-}
-
-body:has(#pp-cover-image) .fm-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 0.5rem 1rem;
-  pointer-events: none;
 }
 
 #pp-cover-image {
@@ -486,18 +478,6 @@ body:has(#pp-cover-image) .fm-footer {
 
 .lead {
   font-size: 1.25rem;
-}
-
-/* ==========================================================================
-   Pied de page
-   ========================================================================== */
-
-.fm-footer {
-  padding: 1.5rem 1rem;
-}
-
-.pp-footer-text {
-  margin: 0.5rem 0;
 }
 
 /* Pages Markdown : un "---" rend le même séparateur que .pp-divider */
